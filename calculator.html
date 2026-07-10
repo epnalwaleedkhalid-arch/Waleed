@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html dir="rtl">
+  <head>
+    <title>آلة حاسبة</title>
+  </head>
+  <style>
+#epn {background: #f0f0f0; text-align:center;justify-content: center;
+  align-items: center;padding: 40px 25px;
+  border-radius: 25px; }
+  button {
+  background: #0033A0;
+  color: white;
+  border: none;
+  cursor: pointer;
+  width: 20%;
+  padding: 20px;
+  margin: 6px 0;
+  border-radius: 5px;font-size: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  </style>
+<body>
+<div id="epn">
+<h2>آلة حاسبة</h2>
+<input id="الشاشة" readonly style="width:200px; font-size:24px; text-align:right">
+<br><br>
+<button onclick="اضغط('7')">7</button>
+<button onclick="اضغط('8')">8</button>
+<button onclick="اضغط('9')">9</button>
+<button onclick="اضغط('+')">+</button>
+<br>
+<button onclick="اضغط('4')">4</button>
+<button onclick="اضغط('5')">5</button>
+<button onclick="اضغط('6')">6</button>
+<button onclick="اضغط('-')">-</button>
+<br>
+<button onclick="اضغط('1')">1</button>
+<button onclick="اضغط('2')">2</button>
+<button onclick="اضغط('3')">3</button>
+<button onclick="اضغط('*')">×</button>
+<br>
+<button onclick="اضغط('0')">0</button>
+<button style="background:yellow" onclick="امسح()">C</button>
+<button style="background:green" onclick="احذف_رقم()">←</button> 
+<button style="background:red" onclick="احسب()">=</button>
+</div>
+<script>
+let الشاشة = document.getElementById('الشاشة');
+
+function اضغط(الزر) {
+  الشاشة.value = الشاشة.value + الزر;}
+
+function امسح() {
+  الشاشة.value = "";}
+// وصفة الحذف الجديدة
+function احذف_رقم() {
+  let الكلام_هسي = الشاشة.value; // جيب الكلام الفي الشاشة
+  الشاشة.value = الكلام_هسي.slice(0, -1); // اقطع آخر حرف
+}
+function احسب() {
+  let النتيجة = eval(الشاشة.value);
+  الشاشة.value = النتيجة;
+}
+</script>
+</body>
+</html>
